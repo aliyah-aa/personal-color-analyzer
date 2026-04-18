@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #faf8f5;
+  --color-cream-dark: #f0ebe3;
+  --color-champagne: #e8e0d5;
+  --color-gold: #b8956a;
+  --color-gold-light: #d4bc94;
+  --color-gold-muted: #c9a882;
+  --color-ink: #2c2825;
+  --color-ink-soft: #5c5650;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-ink antialiased;
+  }
+  .font-display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+  }
+}
