@@ -1,0 +1,41 @@
+{
+  "id": "cool_summer",
+  "displayName": "Cool Summer",
+  "tagline": "True cool softness — balanced, calm, and polished.",
+  "palette": {
+    "clothing": [
+      { "name": "Raspberry", "hex": "#AD4E6A" },
+      { "name": "Slate Blue", "hex": "#5C6BC0" },
+      { "name": "Teal", "hex": "#00838F" },
+      { "name": "Cool Jade", "hex": "#66BB6A" },
+      { "name": "Smoky Plum", "hex": "#7E57C2" },
+      { "name": "Cool Burgundy", "hex": "#8E3B46" },
+      { "name": "Airforce Blue", "hex": "#546E7A" },
+      { "name": "Blush Mauve", "hex": "#CE93D8" }
+    ],
+    "makeup": [
+      { "name": "Berry stain", "hex": "#AB47BC" },
+      { "name": "Cool rose lip", "hex": "#BA68C8" },
+      { "name": "Grey-brown liner", "hex": "#6D4C41" }
+    ],
+    "neutrals": [
+      { "name": "Mid grey", "hex": "#78909C" },
+      { "name": "Cool taupe", "hex": "#A1887F" },
+      { "name": "Navy", "hex": "#1A237E" }
+    ]
+  },
+  "jewelry": [
+    "Silver, white gold, and platinum; subtle cool gemstones (amethyst, blue sapphire).",
+    "Warm brass can feel slightly off unless used as a small accent."
+  ],
+  "stylingTips": [
+    "Medium value contrast suits you — neither the deepest darks nor the palest icy extremes.",
+    "Pair cool colors with cool neutrals for cohesion."
+  ],
+  "avoid": [
+    "Pumpkin and golden browns in large blocks",
+    "Rust and terracotta near the face",
+    "Clear orange-reds"
+  ],
+  "trustNote": "Cool Summer is the balanced cool midpoint: undertone and centroid distance drive this assignment."
+}

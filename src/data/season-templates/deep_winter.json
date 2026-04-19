@@ -1,0 +1,41 @@
+{
+  "id": "deep_winter",
+  "displayName": "Deep Winter",
+  "tagline": "Cool depth — dramatic, saturated, and velvety.",
+  "palette": {
+    "clothing": [
+      { "name": "Black Cherry", "hex": "#4A0F1F" },
+      { "name": "Midnight Blue", "hex": "#0D1B4C" },
+      { "name": "Deep Emerald", "hex": "#004D40" },
+      { "name": "Plum", "hex": "#4A148C" },
+      { "name": "Burgundy", "hex": "#6A1B9A" },
+      { "name": "Ink", "hex": "#0D1117" },
+      { "name": "Icy Accent", "hex": "#E0F7FA" },
+      { "name": "Cranberry", "hex": "#880E4F" }
+    ],
+    "makeup": [
+      { "name": "Plum lip", "hex": "#6A1B9A" },
+      { "name": "Smoky liner", "hex": "#263238" },
+      { "name": "Cool berry cheek", "hex": "#AD1457" }
+    ],
+    "neutrals": [
+      { "name": "Black", "hex": "#000000" },
+      { "name": "Graphite", "hex": "#263238" },
+      { "name": "Cool cocoa", "hex": "#5D4037" }
+    ]
+  },
+  "jewelry": [
+    "White gold and platinum with high-contrast stones; onyx and sapphire suit the depth.",
+    "Avoid very light airy pastels in large jewelry pieces."
+  ],
+  "stylingTips": [
+    "Anchor outfits with deep neutrals and one luminous accent (scarf, lip, or shoe).",
+    "Matte blacks and satins often read more luxe than sheer pastels on you."
+  ],
+  "avoid": [
+    "Light warm peach monochromes",
+    "Muted dusty summer pastels as dominant",
+    "Orange-copper metals as the core palette"
+  ],
+  "trustNote": "Deep Winter is selected when cool undertone meets deeper skin lightness pattern and strong value span in measurements."
+}

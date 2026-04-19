@@ -1,0 +1,41 @@
+{
+  "id": "clear_winter",
+  "displayName": "Clear Winter",
+  "tagline": "Cool + vivid — maximum clarity and chroma.",
+  "palette": {
+    "clothing": [
+      { "name": "Fuchsia", "hex": "#D500F9" },
+      { "name": "Cyan", "hex": "#00E5FF" },
+      { "name": "Pure Red", "hex": "#D50000" },
+      { "name": "Royal Purple", "hex": "#6200EA" },
+      { "name": "Acid Green", "hex": "#64DD17" },
+      { "name": "Icy White", "hex": "#F5F5F5" },
+      { "name": "Black", "hex": "#000000" },
+      { "name": "Electric Blue", "hex": "#2962FF" }
+    ],
+    "makeup": [
+      { "name": "Blue-red matte lip", "hex": "#C51162" },
+      { "name": "Vivid fuchsia gloss", "hex": "#E040FB" },
+      { "name": "Cool pink blush", "hex": "#EC407A" }
+    ],
+    "neutrals": [
+      { "name": "Optic white", "hex": "#FFFFFF" },
+      { "name": "Jet black", "hex": "#000000" },
+      { "name": "Cool pewter", "hex": "#607D8B" }
+    ]
+  },
+  "jewelry": [
+    "High-shine silver and platinum; sharp faceting matches your crispness.",
+    "Rainbow or iridescent pieces can work as accents — keep base metals cool."
+  ],
+  "stylingTips": [
+    "Lean into deliberate contrast — clear color + black/white reads intentional.",
+    "Avoid dusty textures; satins and true pigments suit better."
+  ],
+  "avoid": [
+    "Muted terracotta and warm camel as dominant",
+    "Smoky, blended 'soft' palettes",
+    "Yellow gold as the only metal near the face"
+  ],
+  "trustNote": "Clear Winter triggers when cool undertone pairs with the highest measured chroma + contrast band in our centroid set."
+}

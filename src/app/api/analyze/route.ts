@@ -1,91 +1,82 @@
 import { NextRequest, NextResponse } from "next/server";
-import { analyzePortraitWithOpenAI } from "@/lib/openai-analyze";
+import { buildDeterministicAnalysis } from "@/lib/build-analysis-result";
+import type { SamplingMode } from "@/lib/analysis-confidence";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 30;
 
-const ALLOWED_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-]);
+const HEX = /^#?[0-9a-fA-F]{6}$/;
 
-const MAX_BYTES = 10 * 1024 * 1024;
+function normalizeHex(raw: string): string | null {
+  const s = raw.trim();
+  const withHash = s.startsWith("#") ? s : `#${s}`;
+  if (!HEX.test(withHash)) return null;
+  return withHash.toUpperCase();
+}
 
 export async function POST(request: NextRequest) {
-  let formData: FormData;
+  let body: unknown;
   try {
-    formData = await request.formData();
+    body = await request.json();
   } catch {
     return NextResponse.json(
-      { error: "Invalid or missing multipart body." },
-      { status: 400 }
+      { error: "Expected JSON: { skinHex, hairHex, eyeHex, faceScore?, samplingMode? }." },
+      { status: 400 },
     );
   }
 
-  const file = formData.get("image");
-  if (!(file instanceof File)) {
-    return NextResponse.json(
-      { error: 'Expected an image file under the form field "image".' },
-      { status: 400 }
-    );
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  if (!ALLOWED_TYPES.has(file.type)) {
-    return NextResponse.json(
-      {
-        error: "Unsupported image type. Use JPEG, PNG, WebP, or GIF.",
-      },
-      { status: 400 }
-    );
-  }
+  const o = body as Record<string, unknown>;
+  const skinHex = normalizeHex(typeof o.skinHex === "string" ? o.skinHex : "");
+  const hairHex = normalizeHex(typeof o.hairHex === "string" ? o.hairHex : "");
+  const eyeHex = normalizeHex(typeof o.eyeHex === "string" ? o.eyeHex : "");
 
-  if (file.size > MAX_BYTES) {
-    return NextResponse.json(
-      { error: "Image too large. Maximum size is 10MB." },
-      { status: 400 }
-    );
-  }
-
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const base64 = buffer.toString("base64");
-  const dataUrl = `data:${file.type};base64,${base64}`;
-
-  const result = await analyzePortraitWithOpenAI(dataUrl);
-
-  if (!result.ok) {
-    if (result.kind === "missing_key") {
-      return NextResponse.json(
-        {
-          error:
-            "Server misconfiguration: OPENAI_API_KEY is missing or empty. Add OPENAI_API_KEY in Vercel Project → Settings → Environment Variables (all environments you use), redeploy, or use .env.local locally.",
-        },
-        { status: 500 }
-      );
-    }
-    if (result.kind === "openai_http") {
-      return NextResponse.json(
-        { error: result.message, detail: result.detail },
-        { status: 502 }
-      );
-    }
+  if (!skinHex || !hairHex || !eyeHex) {
     return NextResponse.json(
       {
-        error: result.message,
-        ...(result.raw !== undefined ? { raw: result.raw } : {}),
+        error:
+          "Provide skinHex, hairHex, and eyeHex as #RRGGBB (sampled on the client).",
       },
-      { status: 502 }
+      { status: 400 },
     );
+  }
+
+  let faceScore: number | null = null;
+  if (o.faceScore !== undefined && o.faceScore !== null) {
+    const n = Number(o.faceScore);
+    if (!Number.isFinite(n) || n < 0 || n > 1) {
+      return NextResponse.json(
+        { error: "faceScore must be a number between 0 and 1 when provided." },
+        { status: 400 },
+      );
+    }
+    faceScore = n;
+  }
+
+  let samplingMode: SamplingMode = "fallback_center";
+  if (o.samplingMode === "face_regions" || o.samplingMode === "fallback_center") {
+    samplingMode = o.samplingMode;
+  }
+
+  let analysis;
+  try {
+    analysis = buildDeterministicAnalysis({
+      skinHex,
+      hairHex,
+      eyeHex,
+      faceScore,
+      samplingMode,
+    });
+  } catch (e) {
+    console.error(e);
+    return NextResponse.json({ error: "Could not build analysis." }, { status: 500 });
   }
 
   return NextResponse.json({
     ok: true,
-    image: {
-      name: file.name,
-      type: file.type,
-      sizeBytes: file.size,
-    },
-    analysis: result.analysis,
+    analysis,
   });
 }

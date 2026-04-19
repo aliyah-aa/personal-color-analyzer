@@ -22,9 +22,9 @@ export default function Home() {
             Discover Your Perfect Colors
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            Our AI reads your skin, hair, and eyes in seconds — then curates a
-            palette that feels unmistakably you. Quiet luxury, backed by
-            science.
+            We detect your face in-browser, sample skin / hair / eye pixels, and map
+            hex → HSL with fixed rules — no generative AI, no per-photo model fees.
+            Your palette comes from curated seasonal templates.
           </p>
 
           <div className="mt-10 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4">
@@ -68,7 +68,7 @@ export default function Home() {
               {
                 step: "02",
                 title: "Analyze",
-                text: "AI maps undertone, contrast, and harmony across your features.",
+                text: "Math scores undertone, depth, contrast, and clarity — then picks 1 of 12 seasons.",
               },
               {
                 step: "03",

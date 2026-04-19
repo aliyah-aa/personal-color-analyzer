@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://personal-color-analyzer.local/schemas/season-template.json",
+  "title": "SeasonTemplate",
+  "type": "object",
+  "required": [
+    "id",
+    "displayName",
+    "tagline",
+    "palette",
+    "jewelry",
+    "stylingTips",
+    "avoid",
+    "trustNote"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable key matching classifier output (e.g. light_spring).",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "displayName": { "type": "string", "minLength": 1 },
+    "tagline": { "type": "string" },
+    "palette": {
+      "type": "object",
+      "required": ["clothing", "makeup", "neutrals"],
+      "properties": {
+        "clothing": { "$ref": "#/$defs/paletteList" },
+        "makeup": { "$ref": "#/$defs/paletteList" },
+        "neutrals": { "$ref": "#/$defs/paletteList" }
+      },
+      "additionalProperties": false
+    },
+    "jewelry": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "stylingTips": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "avoid": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "trustNote": { "type": "string" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "paletteEntry": {
+      "type": "object",
+      "required": ["name", "hex"],
+      "properties": {
+        "name": { "type": "string" },
+        "hex": { "$ref": "#/$defs/hexColor" }
+      },
+      "additionalProperties": false
+    },
+    "paletteList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/paletteEntry" },
+      "minItems": 1
+    }
+  }
+}

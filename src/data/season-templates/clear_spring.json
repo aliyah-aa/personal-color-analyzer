@@ -1,0 +1,41 @@
+{
+  "id": "clear_spring",
+  "displayName": "Clear Spring",
+  "tagline": "High-clarity warmth — bright, crisp, and lively.",
+  "palette": {
+    "clothing": [
+      { "name": "Hot Pink", "hex": "#FF5E9A" },
+      { "name": "Clear Red", "hex": "#E53935" },
+      { "name": "Electric Blue", "hex": "#1E88E5" },
+      { "name": "Kelly Green", "hex": "#43A047" },
+      { "name": "Bright Tangerine", "hex": "#FF8A65" },
+      { "name": "Royal Purple", "hex": "#7E57C2" },
+      { "name": "Cyan", "hex": "#00BCD4" },
+      { "name": "Canary", "hex": "#FFEB3B" }
+    ],
+    "makeup": [
+      { "name": "Fuchsia gloss", "hex": "#EC407A" },
+      { "name": "Clear red lip", "hex": "#E53935" },
+      { "name": "Bright teal liner", "hex": "#0097A7" }
+    ],
+    "neutrals": [
+      { "name": "Warm white", "hex": "#FAFAF5" },
+      { "name": "Chocolate", "hex": "#5D4037" },
+      { "name": "Navy substitute (warm)", "hex": "#283593" }
+    ]
+  },
+  "jewelry": [
+    "High-shine gold or polished rose gold; crystal and glass sparkle align with clarity.",
+    "Matte, chalky finishes can fight your natural crispness."
+  ],
+  "stylingTips": [
+    "Contrast is your friend — clean color blocking reads more expensive than all-muted.",
+    "Keep makeup saturation aligned with outfit; avoid dusty textures."
+  ],
+  "avoid": [
+    "Dusty rose and heathered knits that mute chroma",
+    "Pale grey and cool taupe as dominant neutrals",
+    "Soft summer pastels without clarity"
+  ],
+  "trustNote": "Clear Spring is chosen when warmth stays high and measured chroma + contrast spike — matching bright, clear centroids."
+}

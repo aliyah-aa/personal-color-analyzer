@@ -1,0 +1,41 @@
+{
+  "id": "warm_autumn",
+  "displayName": "Warm Autumn",
+  "tagline": "Rich, earthy warmth — classic and grounded.",
+  "palette": {
+    "clothing": [
+      { "name": "Rust", "hex": "#B3522C" },
+      { "name": "Olive", "hex": "#7D8B3A" },
+      { "name": "Terracotta", "hex": "#C67D5E" },
+      { "name": "Mustard", "hex": "#C9A227" },
+      { "name": "Chocolate", "hex": "#5D4037" },
+      { "name": "Teal Deep", "hex": "#00695C" },
+      { "name": "Camel", "hex": "#C19A6B" },
+      { "name": "Brick", "hex": "#A14D3A" }
+    ],
+    "makeup": [
+      { "name": "Brick lip", "hex": "#A75D48" },
+      { "name": "Bronze eye", "hex": "#B8734B" },
+      { "name": "Warm contour", "hex": "#8D6E63" }
+    ],
+    "neutrals": [
+      { "name": "Walnut", "hex": "#6D4C41" },
+      { "name": "Khaki", "hex": "#A69B7C" },
+      { "name": "Cream warm", "hex": "#EFEBE0" }
+    ]
+  },
+  "jewelry": [
+    "Antique gold, brass, and copper harmonize with warm depth.",
+    "Matte stones (tiger eye, amber) suit better than icy diamonds as dominant."
+  ],
+  "stylingTips": [
+    "Lean into texture — suede, wool, and leather echo your natural richness.",
+    "Avoid head-to-toe grey; warm up neutrals with camel or olive."
+  ],
+  "avoid": [
+    "Icy pastels and blue-toned pinks",
+    "Neon cool greens",
+    "Rhodium-white metals as the only metal"
+  ],
+  "trustNote": "Warm Autumn aligns with warm undertone and medium depth/chroma in the centroid model — deterministic, tunable."
+}

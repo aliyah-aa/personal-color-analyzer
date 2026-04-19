@@ -1,0 +1,41 @@
+{
+  "id": "soft_autumn",
+  "displayName": "Soft Autumn",
+  "tagline": "Muted warmth — blended, gentle, and organic.",
+  "palette": {
+    "clothing": [
+      { "name": "Dusty Terracotta", "hex": "#C08A7A" },
+      { "name": "Moss", "hex": "#8FAD86" },
+      { "name": "Caramel", "hex": "#B8956A" },
+      { "name": "Warm Greige", "hex": "#AEA89A" },
+      { "name": "Soft Olive", "hex": "#9AA389" },
+      { "name": "Mahogany Muted", "hex": "#8D6E63" },
+      { "name": "Spice", "hex": "#C17F59" },
+      { "name": "Sage Brown", "hex": "#A1887F" }
+    ],
+    "makeup": [
+      { "name": "Muted copper lip", "hex": "#B8734B" },
+      { "name": "Soft bronze eye", "hex": "#A1887F" },
+      { "name": "Warm peach cheek muted", "hex": "#D7A89A" }
+    ],
+    "neutrals": [
+      { "name": "Warm taupe", "hex": "#A89F91" },
+      { "name": "Driftwood", "hex": "#8D7B6A" },
+      { "name": "Ivory warm", "hex": "#F2EDE4" }
+    ]
+  },
+  "jewelry": [
+    "Soft antiqued gold and bronze; matte finishes reduce glare against muted coloring.",
+    "Avoid high-chrome silver as the dominant metal."
+  ],
+  "stylingTips": [
+    "Tonal dressing with subtle hue shifts flatters more than loud primaries.",
+    "If you borrow a bright, keep it away from the face or soften with a scarf."
+  ],
+  "avoid": [
+    "Clear winter brights and neon",
+    "Black + white high contrast alone at the neckline",
+    "Cool fuchsia"
+  ],
+  "trustNote": "Soft Autumn fits warm undertone with lower chroma in our measurements — similar to how analysts bucket 'muted' families."
+}

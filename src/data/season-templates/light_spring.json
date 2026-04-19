@@ -1,0 +1,41 @@
+{
+  "id": "light_spring",
+  "displayName": "Light Spring",
+  "tagline": "Fresh, luminous warmth — clear colors that lift without weight.",
+  "palette": {
+    "clothing": [
+      { "name": "Apricot", "hex": "#F4C29A" },
+      { "name": "Warm Coral", "hex": "#E88F7A" },
+      { "name": "Clear Aqua", "hex": "#7EC8E3" },
+      { "name": "Leaf Green", "hex": "#9BCB6A" },
+      { "name": "Butter Yellow", "hex": "#F5E6A8" },
+      { "name": "Peach Bloom", "hex": "#F2B8A8" },
+      { "name": "Periwinkle Light", "hex": "#B8C9F2" },
+      { "name": "Warm Ivory", "hex": "#F7F0E4" }
+    ],
+    "makeup": [
+      { "name": "Peach blush", "hex": "#E8A598" },
+      { "name": "Coral lip", "hex": "#D8736A" },
+      { "name": "Champagne highlight", "hex": "#F3E5C9" }
+    ],
+    "neutrals": [
+      { "name": "Warm beige", "hex": "#D9C4A8" },
+      { "name": "Camel", "hex": "#C4A574" },
+      { "name": "Soft brown", "hex": "#8B7355" }
+    ]
+  },
+  "jewelry": [
+    "Warm golds and light rose gold read clean; avoid heavy oxidized or gunmetal near the face.",
+    "Pearl in warm ivory or peach undertone flatters more than blue-white cool pearl."
+  ],
+  "stylingTips": [
+    "Keep value contrast gentle — pair light–medium clears rather than deep + icy pairings.",
+    "Repeat one warm accent (scarf, lip, or shoe) to tie outfits together."
+  ],
+  "avoid": [
+    "Black or blue-black large blocks near the face",
+    "Dusty muted mauves that flatten clarity",
+    "Very cool silver-greys without warmth"
+  ],
+  "trustNote": "Light Spring palettes favor warm, light, clear chroma. Your result used measured skin/hair/eye lightness and chroma — not subjective guessing."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "cool_winter",
+  "displayName": "Cool Winter",
+  "tagline": "Cool + crisp — classic winter clarity without neon excess.",
+  "palette": {
+    "clothing": [
+      { "name": "True Red", "hex": "#C62828" },
+      { "name": "Royal Blue", "hex": "#1565C0" },
+      { "name": "Emerald", "hex": "#2E7D32" },
+      { "name": "Pure White", "hex": "#FFFFFF" },
+      { "name": "Black", "hex": "#212121" },
+      { "name": "Icy Lilac", "hex": "#E1BEE7" },
+      { "name": "Cherry", "hex": "#AD1457" },
+      { "name": "Sapphire", "hex": "#0D47A1" }
+    ],
+    "makeup": [
+      { "name": "Blue-red lip", "hex": "#C2185B" },
+      { "name": "Cool berry blush", "hex": "#8E24AA" },
+      { "name": "Grey-taupe contour", "hex": "#757575" }
+    ],
+    "neutrals": [
+      { "name": "True black", "hex": "#212121" },
+      { "name": "Pure white", "hex": "#FAFAFA" },
+      { "name": "Cool charcoal", "hex": "#37474F" }
+    ]
+  },
+  "jewelry": [
+    "Silver, platinum, and white gold; crisp gemstones (diamond, blue topaz).",
+    "Yellow gold is best in small accents rather than dominant sets."
+  ],
+  "stylingTips": [
+    "Lean into cool clarity — pair icy lights with true cools for cohesion.",
+    "Avoid warming every neutral; cool greys often suit better than beige."
+  ],
+  "avoid": [
+    "Pumpkin and golden mustard as dominant",
+    "Warm peach foundations translated to wardrobe peach blocks",
+    "Antique brass as the only metal"
+  ],
+  "trustNote": "Cool Winter shows up when undertone reads cool and contrast/chroma align with the cool winter centroid."
+}

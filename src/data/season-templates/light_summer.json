@@ -1,0 +1,41 @@
+{
+  "id": "light_summer",
+  "displayName": "Light Summer",
+  "tagline": "Soft cool light — airy, gentle, and refined.",
+  "palette": {
+    "clothing": [
+      { "name": "Powder Blue", "hex": "#B3CDE0" },
+      { "name": "Rose Quartz", "hex": "#E6B8C7" },
+      { "name": "Lavender Gray", "hex": "#C5B4C8" },
+      { "name": "Seafoam", "hex": "#B2DFDB" },
+      { "name": "Cool Mint", "hex": "#C8E6C9" },
+      { "name": "Periwinkle", "hex": "#9FA8DA" },
+      { "name": "Dove Blue", "hex": "#90A4AE" },
+      { "name": "Shell Pink", "hex": "#F0D5DC" }
+    ],
+    "makeup": [
+      { "name": "Cool pink blush", "hex": "#E8A4B8" },
+      { "name": "Mauve rose lip", "hex": "#C48B9E" },
+      { "name": "Taupe brow", "hex": "#A1887F" }
+    ],
+    "neutrals": [
+      { "name": "Cool beige", "hex": "#D7CCC8" },
+      { "name": "Pearl grey", "hex": "#CFD8DC" },
+      { "name": "Soft cocoa", "hex": "#8D6E63" }
+    ]
+  },
+  "jewelry": [
+    "Silver, platinum, and soft rose gold with cool undertone work well.",
+    "Avoid heavy yellow gold in large solid panels near the face."
+  ],
+  "stylingTips": [
+    "Layer similar lightness levels — harsh jumps between very dark and icy read less harmonious.",
+    "Use matte and satin textures; ultra-gloss can feel loud unless balanced."
+  ],
+  "avoid": [
+    "Burnt orange and mustard as dominant colors",
+    "Pure black near the face (try charcoal or navy instead)",
+    "Earth-heavy olive drab"
+  ],
+  "trustNote": "Light Summer maps to cool undertone with lighter skin depth and softer contrast in our fixed model."
+}

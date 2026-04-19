@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { sampleFaceColorsFromPreview } from "@/lib/client/face-colors";
 import type { AnalysisResult } from "@/types/analysis";
 
 const ACCEPT = "image/jpeg,image/png,image/webp,image/gif";
@@ -72,14 +73,23 @@ export function PhotoUpload() {
   };
 
   const analyze = async () => {
-    if (!image) return;
+    if (!image || !preview) return;
     setLoading(true);
     setError(null);
     setAnalysis(null);
     try {
-      const body = new FormData();
-      body.append("image", image);
-      const res = await fetch("/api/analyze", { method: "POST", body });
+      const sample = await sampleFaceColorsFromPreview(preview);
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          skinHex: sample.skinHex,
+          hairHex: sample.hairHex,
+          eyeHex: sample.eyeHex,
+          faceScore: sample.faceScore,
+          samplingMode: sample.samplingMode,
+        }),
+      });
       const data = (await res.json()) as {
         ok?: boolean;
         analysis?: AnalysisResult;
@@ -95,7 +105,7 @@ export function PhotoUpload() {
       }
       setAnalysis(data.analysis);
     } catch {
-      setError("Could not reach the server. Check your connection and try again.");
+      setError("Could not analyze this image. Try another photo in natural light.");
     } finally {
       setLoading(false);
     }
@@ -141,8 +151,8 @@ export function PhotoUpload() {
           Upload your photo
         </h2>
         <p className="mt-2 text-center text-sm leading-relaxed text-ink-soft sm:text-base">
-          Natural daylight, no makeup, face forward — we’ll map your undertones
-          with care.
+          Natural daylight, minimal makeup, neutral background — we sample skin /
+          hair / eye pixels and classify with transparent math (no generative AI).
         </p>
 
         <input
@@ -283,9 +293,57 @@ export function PhotoUpload() {
               <h3 className="font-display mt-2 text-3xl font-medium text-ink sm:text-4xl">
                 {analysis.seasonalType ?? "—"}
               </h3>
-              {analysis.confidence && (
-                <p className="mt-3 inline-block rounded-full border border-gold/30 bg-white/60 px-3 py-1 text-xs font-medium capitalize text-ink-soft">
-                  Confidence: {analysis.confidence}
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {analysis.confidence && (
+                  <span className="inline-block rounded-full border border-gold/30 bg-white/60 px-3 py-1 text-xs font-medium capitalize text-ink-soft">
+                    Confidence: {analysis.confidence}
+                  </span>
+                )}
+                {typeof analysis.confidenceScore === "number" && (
+                  <span className="inline-block rounded-full border border-champagne/90 bg-cream/60 px-3 py-1 text-xs font-medium text-ink-soft">
+                    Score: {analysis.confidenceScore}/100
+                  </span>
+                )}
+                {analysis.lightingQuality && (
+                  <span className="inline-block rounded-full border border-champagne/90 bg-white/50 px-3 py-1 text-xs text-ink-soft">
+                    Light: {analysis.lightingQuality}
+                  </span>
+                )}
+              </div>
+              {(analysis.skinHex || analysis.hairHex || analysis.eyeHex) && (
+                <div className="mt-4 flex flex-wrap gap-3 text-xs text-ink-soft">
+                  {analysis.skinHex && (
+                    <span className="inline-flex items-center gap-2">
+                      <span
+                        className="inline-block h-5 w-5 rounded-full border border-ink/10 shadow-inner"
+                        style={{ backgroundColor: analysis.skinHex }}
+                      />
+                      Skin {analysis.skinHex}
+                    </span>
+                  )}
+                  {analysis.hairHex && (
+                    <span className="inline-flex items-center gap-2">
+                      <span
+                        className="inline-block h-5 w-5 rounded-full border border-ink/10 shadow-inner"
+                        style={{ backgroundColor: analysis.hairHex }}
+                      />
+                      Hair {analysis.hairHex}
+                    </span>
+                  )}
+                  {analysis.eyeHex && (
+                    <span className="inline-flex items-center gap-2">
+                      <span
+                        className="inline-block h-5 w-5 rounded-full border border-ink/10 shadow-inner"
+                        style={{ backgroundColor: analysis.eyeHex }}
+                      />
+                      Eyes {analysis.eyeHex}
+                    </span>
+                  )}
+                </div>
+              )}
+              {analysis.methodology && (
+                <p className="mt-4 rounded-xl border border-gold/20 bg-champagne/20 px-4 py-3 text-xs leading-relaxed text-ink-soft sm:text-sm">
+                  {analysis.methodology}
                 </p>
               )}
               {analysis.seasonNotes && (
@@ -328,6 +386,62 @@ export function PhotoUpload() {
                         {analysis.contrastRationale}
                       </p>
                     )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {(analysis.depth || analysis.clarity) && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {analysis.depth && (
+                  <div className="rounded-2xl border border-champagne/90 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
+                    <h4 className="font-display text-sm font-medium uppercase tracking-wider text-gold">
+                      Depth (skin)
+                    </h4>
+                    <p className="mt-2 font-medium capitalize text-ink">{analysis.depth}</p>
+                    <p className="mt-2 text-xs text-ink-soft">
+                      From HSL lightness of sampled skin — light / medium / deep bands.
+                    </p>
+                  </div>
+                )}
+                {analysis.clarity && (
+                  <div className="rounded-2xl border border-champagne/90 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
+                    <h4 className="font-display text-sm font-medium uppercase tracking-wider text-gold">
+                      Clarity
+                    </h4>
+                    <p className="mt-2 font-medium capitalize text-ink">{analysis.clarity}</p>
+                    <p className="mt-2 text-xs text-ink-soft">
+                      From average chroma of skin + hair — soft / medium / clear.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {(analysis.jewelryGuidance?.length || analysis.stylingTips?.length) && (
+              <div className="grid gap-4 sm:grid-cols-2">
+                {analysis.jewelryGuidance && analysis.jewelryGuidance.length > 0 && (
+                  <div className="rounded-2xl border border-champagne/90 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
+                    <h4 className="font-display text-sm font-medium uppercase tracking-wider text-gold">
+                      Jewelry
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-soft">
+                      {analysis.jewelryGuidance.map((j, i) => (
+                        <li key={i}>{j}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {analysis.stylingTips && analysis.stylingTips.length > 0 && (
+                  <div className="rounded-2xl border border-champagne/90 bg-white/70 p-6 shadow-sm backdrop-blur-sm">
+                    <h4 className="font-display text-sm font-medium uppercase tracking-wider text-gold">
+                      Styling
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-soft">
+                      {analysis.stylingTips.map((t, i) => (
+                        <li key={i}>{t}</li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
@@ -459,9 +573,9 @@ export function PhotoUpload() {
         )}
 
         <p className="mt-6 text-center text-xs leading-relaxed text-ink-soft/90">
-          Your image is uploaded to this app for analysis via the OpenAI API. This
-          demo does not persist your file on disk; refer to the OpenAI API terms for
-          how they process requests.
+          Analysis runs in your browser (face detection + color sampling) and on this
+          server (math + templates). No generative-AI calls — your photo is not sent to
+          a third-party model API for inference.
         </p>
       </div>
     </section>

@@ -1,0 +1,41 @@
+{
+  "id": "soft_summer",
+  "displayName": "Soft Summer",
+  "tagline": "Muted cool — gentle, blended, and understated.",
+  "palette": {
+    "clothing": [
+      { "name": "Dusty Blue", "hex": "#7D9AAA" },
+      { "name": "Mauve", "hex": "#B0859B" },
+      { "name": "Sage Grey", "hex": "#9EAE9E" },
+      { "name": "Smoky Teal", "hex": "#5F8A8B" },
+      { "name": "Woodrose", "hex": "#C2A4A4" },
+      { "name": "Greige", "hex": "#B0B0A8" },
+      { "name": "Hydrangea", "hex": "#A7B8D8" },
+      { "name": "Mushroom", "hex": "#A8978A" }
+    ],
+    "makeup": [
+      { "name": "Dusty rose lip", "hex": "#BC8F9F" },
+      { "name": "Taupe shadow", "hex": "#A1887F" },
+      { "name": "Soft plum cheek", "hex": "#B39DDB" }
+    ],
+    "neutrals": [
+      { "name": "Stone", "hex": "#9E9E9E" },
+      { "name": "Cool sand", "hex": "#C5C0B8" },
+      { "name": "Graphite (soft)", "hex": "#616161" }
+    ]
+  },
+  "jewelry": [
+    "Brushed silver, pewter, and soft rose gold in matte or satin finishes.",
+    "Highly reflective yellow gold can overpower your softness."
+  ],
+  "stylingTips": [
+    "Blend edges — tonal outfits with subtle shifts read more expensive than high contrast.",
+    "Avoid ultra-saturated brights; choose softened versions of colors you love."
+  ],
+  "avoid": [
+    "Neon and high-chroma primaries",
+    "Pure white and pure black together at the face",
+    "Orange-based bronzers"
+  ],
+  "trustNote": "Soft Summer appears when cool undertone pairs with lower measured chroma and contrast — a reproducible rules match."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "deep_autumn",
+  "displayName": "Deep Autumn",
+  "tagline": "Warm depth + strong contrast — saturated and dramatic.",
+  "palette": {
+    "clothing": [
+      { "name": "Forest Green", "hex": "#1B5E20" },
+      { "name": "Bordeaux", "hex": "#6A1B2F" },
+      { "name": "Burnt Sienna", "hex": "#A0522D" },
+      { "name": "Antique Gold", "hex": "#C6A042" },
+      { "name": "Espresso", "hex": "#3E2723" },
+      { "name": "Aubergine", "hex": "#4A148C" },
+      { "name": "Copper", "hex": "#B87333" },
+      { "name": "Olive Deep", "hex": "#556B2F" }
+    ],
+    "makeup": [
+      { "name": "Wine lip", "hex": "#7B241C" },
+      { "name": "Olive liner", "hex": "#556B2F" },
+      { "name": "Gold highlight", "hex": "#D4AF37" }
+    ],
+    "neutrals": [
+      { "name": "Charcoal warm", "hex": "#424242" },
+      { "name": "Coffee", "hex": "#4E342E" },
+      { "name": "Camel deep", "hex": "#A67C52" }
+    ]
+  },
+  "jewelry": [
+    "Hammered gold, bronze, and dark metals; gemstones with depth (garnet, emerald).",
+    "Avoid tiny pale pastels in jewelry — they can disappear against your richness."
+  ],
+  "stylingTips": [
+    "Lean into contrast intentionally — deep base + warm accent reads intentional.",
+    "Matte and satin finishes often suit better than ultra-pale shimmer alone."
+  ],
+  "avoid": [
+    "Light icy blue as a dominant block",
+    "Cool pastel pink head-to-toe",
+    "Ashy hair-color cues translated to icy wardrobe"
+  ],
+  "trustNote": "Deep Autumn triggers when warm undertone meets higher contrast spread and deeper skin/hair lightness pattern versus centroids."
+}
