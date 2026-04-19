@@ -68,7 +68,7 @@ export default function Home() {
               {
                 step: "02",
                 title: "Analyze",
-                text: "Math scores undertone, depth, contrast, and clarity — then picks 1 of 12 seasons.",
+                text: "Math scores undertone, depth, contrast, and clarity — then picks 1 of 10 seasons.",
               },
               {
                 step: "03",

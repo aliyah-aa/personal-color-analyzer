@@ -1,0 +1,45 @@
+{
+  "seasonalType": "Light Spring",
+  "seasonKey": "light_spring",
+  "seasonNotes": "Fresh, luminous warmth — clear colors that lift without weight. Metrics: undertone warm, depth light, clarity clear, contrast medium.",
+  "confidence": "High",
+  "confidenceScore": 88,
+  "undertone": "Warm",
+  "undertoneRationale": "Derived from sampled skin RGB (example fixture for PDF preview).",
+  "contrast": "Medium",
+  "contrastRationale": "Contrast from HSL lightness spread across skin, hair, and eyes (fixture text).",
+  "depth": "Light",
+  "clarity": "Clear",
+  "methodology": "This reading is rules-based: we sample skin, hair, and eye pixels, convert to hex → HSL, then score undertone, depth, contrast, and clarity with fixed thresholds (fixture).",
+  "lightingQuality": "Good",
+  "skinHex": "#E8C4B5",
+  "hairHex": "#3D2914",
+  "eyeHex": "#4A5D32",
+  "bestColors": [
+    "Apricot (#F4C29A) — clothing near the face",
+    "Warm Coral (#E88F7A) — clothing near the face",
+    "Clear Aqua (#7EC8E3) — clothing near the face",
+    "Warm beige (#D9C4A8) — neutrals",
+    "Camel (#C4A574) — neutrals"
+  ],
+  "makeupRecommendations": [
+    "Peach blush (#E8A598)",
+    "Coral lip (#D8736A)",
+    "Champagne highlight (#F3E5C9)"
+  ],
+  "colorsToAvoid": [
+    "Black or blue-black large blocks near the face",
+    "Dusty muted mauves that flatten clarity"
+  ],
+  "jewelryGuidance": [
+    "Warm golds and light rose gold read clean; avoid heavy oxidized or gunmetal near the face.",
+    "Pearl in warm ivory or peach undertone flatters more than blue-white cool pearl."
+  ],
+  "stylingTips": [
+    "Keep value contrast gentle — pair light–medium clears rather than deep + icy pairings.",
+    "Repeat one warm accent (scarf, lip, or shoe) to tie outfits together."
+  ],
+  "trustNote": "Light Spring palettes favor warm, light, clear chroma (fixture preview).",
+  "samplingMode": "face_regions",
+  "photoDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGchDpEXQAAAABJRU5ErkJggg=="
+}

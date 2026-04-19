@@ -10,12 +10,20 @@ import {
   type RGB,
 } from "@/lib/color-math";
 
+/**
+ * Every result is one row from the fixed mapping (undertone / contrast / third column):
+ * Cool · High · Clear → Cool Winter; Cool · High · Clear+bright → Clear Winter;
+ * Cool · Medium · Deep → Deep Winter; Cool · Low · Soft → Soft Summer;
+ * Cool · Medium · Light → Light Summer; Warm · Low · Soft → Soft Autumn;
+ * Warm · Medium · Warm chroma (clarity medium) → Warm Autumn; Warm · High · Deep → Deep Autumn;
+ * Warm · Light contrast · Clear → Light Spring; Warm · Medium · Clear → Clear Spring;
+ * Neutral · Medium · Soft → Soft Summer or Soft Autumn (hue split). Warm/cool and olive
+ * otherwise follow routing + fallbacks so keys stay in this set.
+ */
 export const SEASON_KEYS = [
   "light_spring",
-  "warm_spring",
   "clear_spring",
   "light_summer",
-  "cool_summer",
   "soft_summer",
   "warm_autumn",
   "deep_autumn",
@@ -27,58 +35,8 @@ export const SEASON_KEYS = [
 
 export type SeasonKey = (typeof SEASON_KEYS)[number];
 
-/** Feature vector: undertone axis, skin L, contrast norm, chroma — all roughly 0..1 except axis ∈ [-1,1]. */
-function undertoneAxis(u: Undertone): number {
-  switch (u) {
-    case "warm":
-      return 0.88;
-    case "cool":
-      return -0.88;
-    case "olive":
-      return -0.18;
-    default:
-      return 0;
-  }
-}
-
-function featureVector(skin: RGB, hair: RGB, eye: RGB, undertone: Undertone): number[] {
-  const Ls = hslLightness(skin);
-  const Lh = hslLightness(hair);
-  const Le = hslLightness(eye);
-  const { spread } = contrastFromLightness(Ls, Lh, Le);
-  const Ss = hslSaturation(skin);
-  const Sh = hslSaturation(hair);
-  const chroma = (Ss + Sh) / 2;
-  return [undertoneAxis(undertone), Ls, Math.min(1, spread / 52), chroma];
-}
-
-/**
- * Hand-tuned centroids in the same feature space (nearest wins).
- * Adjust these to taste; all logic is transparent and on-device/server-side.
- */
-const CENTROIDS: Record<SeasonKey, number[]> = {
-  light_spring: [0.88, 0.74, 0.42, 0.42],
-  warm_spring: [0.9, 0.62, 0.48, 0.52],
-  clear_spring: [0.88, 0.58, 0.54, 0.62],
-  light_summer: [-0.78, 0.72, 0.34, 0.26],
-  cool_summer: [-0.82, 0.56, 0.38, 0.3],
-  soft_summer: [-0.76, 0.48, 0.24, 0.16],
-  warm_autumn: [0.84, 0.46, 0.38, 0.34],
-  deep_autumn: [0.82, 0.34, 0.58, 0.38],
-  soft_autumn: [0.78, 0.44, 0.3, 0.2],
-  cool_winter: [-0.88, 0.54, 0.68, 0.48],
-  deep_winter: [-0.9, 0.34, 0.64, 0.44],
-  clear_winter: [-0.86, 0.5, 0.78, 0.72],
-};
-
-function l2(a: number[], b: number[]): number {
-  let s = 0;
-  for (let i = 0; i < a.length; i++) {
-    const d = a[i] - b[i];
-    s += d * d;
-  }
-  return Math.sqrt(s);
-}
+/** Above this avg skin+hair saturation, high-contrast cool reads as Clear + bright (Clear Winter); otherwise Cool Winter. */
+const WINTER_BRIGHT_CHROMA = 0.38;
 
 export type ClassifierMetrics = {
   undertone: Undertone;
@@ -117,6 +75,190 @@ export function computeMetrics(skin: RGB, hair: RGB, eye: RGB): ClassifierMetric
   };
 }
 
+function hueTowardWarm(skin: RGB): boolean {
+  const h = rgbToHsl(skin).h;
+  return (h >= 15 && h <= 110) || h >= 300;
+}
+
+function chromaSkinHair(skin: RGB, hair: RGB): number {
+  return (hslSaturation(skin) + hslSaturation(hair)) / 2;
+}
+
+/**
+ * Routing for table rows that are not "Neutral / Medium / Soft":
+ * warm & cool stay fixed; neutral & olive follow skin hue toward warm vs cool families.
+ */
+function undertoneFamilyForRouting(undertone: Undertone, skin: RGB): "cool" | "warm" {
+  if (undertone === "cool") return "cool";
+  if (undertone === "warm") return "warm";
+  return hueTowardWarm(skin) ? "warm" : "cool";
+}
+
+/**
+ * Neutral | Medium | Soft → Soft Summer / Soft Autumn (split via hue).
+ * Olive + same metrics uses the same split so results stay inside the table.
+ */
+function neutralSoftSplitSeason(skin: RGB): "soft_summer" | "soft_autumn" {
+  return hueTowardWarm(skin) ? "soft_autumn" : "soft_summer";
+}
+
+function classifyCool(
+  m: ClassifierMetrics,
+  skin: RGB,
+  hair: RGB,
+): SeasonKey {
+  const chroma = chromaSkinHair(skin, hair);
+
+  if (m.contrast === "high" && m.clarity === "clear") {
+    return chroma >= WINTER_BRIGHT_CHROMA ? "clear_winter" : "cool_winter";
+  }
+  if (m.contrast === "medium" && m.depth === "deep") {
+    return "deep_winter";
+  }
+  if (m.contrast === "low" && m.clarity === "soft") {
+    return "soft_summer";
+  }
+  if (m.contrast === "medium" && m.depth === "light") {
+    return "light_summer";
+  }
+
+  if (m.contrast === "low") return "soft_summer";
+  if (m.depth === "light") return "light_summer";
+  if (m.depth === "deep") return "deep_winter";
+  if (m.clarity === "soft") return "soft_summer";
+  if (m.clarity === "clear") {
+    return chroma >= WINTER_BRIGHT_CHROMA ? "clear_winter" : "cool_winter";
+  }
+  return "soft_summer";
+}
+
+function classifyWarm(m: ClassifierMetrics): SeasonKey {
+  if (m.contrast === "low" && m.clarity === "soft") {
+    return "soft_autumn";
+  }
+  if (m.contrast === "high" && m.depth === "deep") {
+    return "deep_autumn";
+  }
+  // Warm | Light | Clear — "Light" contrast maps to low spread vs hair/eyes
+  if (m.contrast === "low" && m.clarity === "clear") {
+    return "light_spring";
+  }
+  if (m.contrast === "medium" && m.clarity === "clear") {
+    return "clear_spring";
+  }
+  if (m.contrast === "medium" && m.clarity === "medium") {
+    return "warm_autumn";
+  }
+
+  if (m.clarity === "soft") return "soft_autumn";
+  if (m.depth === "deep" && m.contrast === "high") return "deep_autumn";
+  if (m.clarity === "clear") return "clear_spring";
+  if (m.depth === "light") return "light_spring";
+  return "warm_autumn";
+}
+
+function classifyFromTable(
+  skin: RGB,
+  hair: RGB,
+  m: ClassifierMetrics,
+): SeasonKey {
+  if (m.undertone === "neutral" && m.contrast === "medium" && m.clarity === "soft") {
+    return neutralSoftSplitSeason(skin);
+  }
+
+  const family = undertoneFamilyForRouting(m.undertone, skin);
+  return family === "cool" ? classifyCool(m, skin, hair) : classifyWarm(m);
+}
+
+/** Score how well metrics + sample align with a season (for ranking / confidence margin only). */
+function seasonFitScore(
+  key: SeasonKey,
+  m: ClassifierMetrics,
+  skin: RGB,
+  hair: RGB,
+): number {
+  const chroma = chromaSkinHair(skin, hair);
+  const family = undertoneFamilyForRouting(m.undertone, skin);
+  let s = 0;
+  const bump = (n: number) => {
+    s += n;
+  };
+
+  const isNeutralSoft =
+    m.undertone === "neutral" && m.contrast === "medium" && m.clarity === "soft";
+  const softMutedSide = isNeutralSoft
+    ? hueTowardWarm(skin)
+      ? "soft_autumn"
+      : "soft_summer"
+    : null;
+
+  switch (key) {
+    case "cool_winter":
+      bump(family === "cool" ? 3 : -2);
+      bump(m.contrast === "high" ? 2 : 0);
+      bump(m.clarity === "clear" ? 2 : 0);
+      bump(chroma < WINTER_BRIGHT_CHROMA ? 2 : -1);
+      break;
+    case "clear_winter":
+      bump(family === "cool" ? 3 : -2);
+      bump(m.contrast === "high" ? 2 : 0);
+      bump(m.clarity === "clear" ? 2 : 0);
+      bump(chroma >= WINTER_BRIGHT_CHROMA ? 2 : -1);
+      break;
+    case "deep_winter":
+      bump(family === "cool" ? 3 : -2);
+      bump(m.contrast === "medium" ? 2 : 0);
+      bump(m.depth === "deep" ? 2 : 0);
+      break;
+    case "light_summer":
+      bump(family === "cool" ? 3 : -2);
+      bump(m.contrast === "medium" ? 2 : 0);
+      bump(m.depth === "light" ? 2 : 0);
+      break;
+    case "soft_summer":
+      if (softMutedSide === "soft_summer") bump(6);
+      else {
+        bump(family === "cool" ? 2 : -1);
+        bump(m.contrast === "low" ? 2 : 0);
+        bump(m.clarity === "soft" ? 2 : 0);
+      }
+      break;
+    case "light_spring":
+      bump(family === "warm" ? 3 : -2);
+      bump(m.contrast === "low" ? 2 : 0);
+      bump(m.clarity === "clear" ? 2 : 0);
+      bump(m.depth === "light" ? 1 : 0);
+      break;
+    case "clear_spring":
+      bump(family === "warm" ? 3 : -2);
+      bump(m.contrast === "medium" ? 2 : 0);
+      bump(m.clarity === "clear" ? 2 : 0);
+      break;
+    case "warm_autumn":
+      bump(family === "warm" ? 3 : -2);
+      bump(m.contrast === "medium" ? 2 : 0);
+      bump(m.clarity === "medium" ? 2 : 0);
+      break;
+    case "deep_autumn":
+      bump(family === "warm" ? 3 : -2);
+      bump(m.contrast === "high" ? 2 : 0);
+      bump(m.depth === "deep" ? 2 : 0);
+      break;
+    case "soft_autumn":
+      if (softMutedSide === "soft_autumn") bump(6);
+      else {
+        bump(family === "warm" ? 2 : -1);
+        bump(m.contrast === "low" ? 2 : 0);
+        bump(m.clarity === "soft" ? 2 : 0);
+      }
+      break;
+    default:
+      break;
+  }
+
+  return s;
+}
+
 export function classifySeasonFromRgb(
   skin: RGB,
   hair: RGB,
@@ -128,23 +270,25 @@ export function classifySeasonFromRgb(
   sorted: { key: SeasonKey; distance: number }[];
 } {
   const metrics = computeMetrics(skin, hair, eye);
-  const v = featureVector(skin, hair, eye, metrics.undertone);
+  const seasonKey = classifyFromTable(skin, hair, metrics);
+
+  const scores = {} as Record<SeasonKey, number>;
+  for (const key of SEASON_KEYS) {
+    scores[key] = seasonFitScore(key, metrics, skin, hair);
+  }
+  // Table pick must rank first for confidence margin (fit scores are approximate).
+  const maxRaw = Math.max(...SEASON_KEYS.map((k) => scores[k]));
+  scores[seasonKey] = Math.max(scores[seasonKey] ?? 0, maxRaw + 1);
+
   const distances = {} as Record<SeasonKey, number>;
   for (const key of SEASON_KEYS) {
-    distances[key] = l2(v, CENTROIDS[key]);
+    distances[key] = 1 / (1 + Math.max(0, scores[key]));
   }
+
   const sorted = SEASON_KEYS.map((key) => ({
     key,
     distance: distances[key],
   })).sort((a, b) => a.distance - b.distance);
-
-  // Neutral undertone: nudge between sister Soft seasons using hue (warm side → autumn)
-  let seasonKey = sorted[0].key;
-  if (metrics.undertone === "neutral" && metrics.contrast === "medium" && metrics.clarity === "soft") {
-    const h = rgbToHsl(skin).h;
-    const towardWarm = (h >= 15 && h <= 110) || h >= 300;
-    seasonKey = towardWarm ? "soft_autumn" : "soft_summer";
-  }
 
   return { seasonKey, metrics, distances, sorted };
 }

@@ -1,5 +1,5 @@
 /**
- * JSON schema for preset PDF / UI content per season (12 flow types).
+ * JSON schema for preset PDF / UI content per season (10 flow types).
  * Each file in `src/data/season-templates/*.json` should satisfy this shape.
  */
 export type SeasonTemplatePaletteEntry = {

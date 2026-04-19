@@ -75,8 +75,8 @@ export function inferUndertone(skin: RGB): Undertone {
     return "olive";
   }
 
-  // Yellow–peach band reads warm
-  if (rb > 0.1 && hsl.h >= 12 && hsl.h <= 88) {
+  // Yellow–peach band reads warm (threshold slightly low so deeper complexions still register warmth)
+  if (rb > 0.08 && hsl.h >= 12 && hsl.h <= 88) {
     return "warm";
   }
 

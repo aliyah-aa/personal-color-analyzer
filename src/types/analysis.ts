@@ -1,4 +1,9 @@
 export type AnalysisResult = {
+  /**
+   * Optional `data:image/...;base64,...` from the user’s upload, for PDF watermarking.
+   * Not included in compact Stripe/snapshot payloads.
+   */
+  photoDataUrl?: string;
   seasonalType?: string;
   /** Stable id e.g. `light_spring` for template + PDF */
   seasonKey?: string;

@@ -49,7 +49,7 @@ export function buildDeterministicAnalysis(args: {
   const contrastRationale = `Contrast from HSL lightness spread across skin (${(metrics.skinL * 100).toFixed(0)}), hair (${(metrics.hairL * 100).toFixed(0)}), and eyes (${(metrics.eyeL * 100).toFixed(0)}): Δ ≈ ${metrics.contrastSpread.toFixed(1)} → ${metrics.contrast}.`;
 
   const methodology =
-    "This reading is rules-based: we sample cheek / forehead / jaw skin pixels (when a face is detected), hair above the face, and an eye band, convert to hex → HSL, then score undertone, depth, contrast, and clarity with fixed thresholds. Your season is the nearest match to curated centroids — no generative AI, no per-request API cost.";
+    "This reading is rules-based: we sample cheek / forehead / jaw skin pixels (when a face is detected), hair above the face, and an eye band, convert to hex → HSL, then score undertone, depth, contrast, and clarity with fixed thresholds. Your season follows a fixed undertone × contrast × clarity (and depth where needed) mapping — no generative AI, no per-request API cost.";
 
   const seasonNotes = [
     template.tagline,

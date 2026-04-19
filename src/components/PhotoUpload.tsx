@@ -7,6 +7,9 @@ import type { AnalysisResult } from "@/types/analysis";
 
 const ACCEPT = "image/jpeg,image/png,image/webp,image/gif";
 
+/** Matches server `allowUnpaidPdf` (Stripe unless free-dev env is explicitly enabled). */
+const unpaidPdfMode = process.env.NEXT_PUBLIC_ALLOW_UNPAID_PDF === "true";
+
 export type { AnalysisResult };
 
 function asStringArray(value: unknown): string[] {
@@ -116,10 +119,21 @@ export function PhotoUpload() {
     setCheckoutLoading(true);
     setError(null);
     try {
+      let photoDataUrl: string | undefined;
+      if (image) {
+        photoDataUrl = await new Promise<string>((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(String(r.result));
+          r.onerror = () => reject(new Error("Could not read photo"));
+          r.readAsDataURL(image);
+        });
+      }
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ analysis }),
+        body: JSON.stringify({
+          analysis: photoDataUrl ? { ...analysis, photoDataUrl } : analysis,
+        }),
       });
       const data = (await res.json()) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
@@ -546,10 +560,13 @@ export function PhotoUpload() {
                 Luxury PDF style guide
               </h4>
               <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Receive an editorial-style printable PDF: your color season, best clothing colors,
-                makeup direction, and colors to avoid — refined tone, one-time unlock.
+                {unpaidPdfMode
+                  ? "Download an editorial-style printable PDF: your color season, best clothing colors, makeup direction, and colors to avoid."
+                  : "Download an editorial-style printable PDF: your color season, best clothing colors, makeup direction, and colors to avoid. One-time unlock via secure checkout."}
               </p>
-              <p className="mt-4 font-display text-2xl font-medium text-ink">£3</p>
+              {!unpaidPdfMode && (
+                <p className="mt-4 font-display text-2xl font-medium text-ink">£3</p>
+              )}
               <button
                 type="button"
                 onClick={unlockPdfGuide}
@@ -562,10 +579,10 @@ export function PhotoUpload() {
                       className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-cream/30 border-t-cream"
                       aria-hidden
                     />
-                    Redirecting to checkout…
+                    {unpaidPdfMode ? "Opening download page…" : "Opening Stripe checkout…"}
                   </span>
                 ) : (
-                  "Unlock PDF guide — £3"
+                  "Download PDF style guide"
                 )}
               </button>
             </div>
